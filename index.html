@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slingshot Arcade 2027: Playable CSS Slingshot Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <link rel="stylesheet" href="styles.css" />
+  <body>
+    <div id="toast-box"></div>
+
+    <!-- ========================================================================
+       STICKY HEADER (@container scroll-state(stuck: top))
+       ======================================================================== -->
+    <div id="sticky-header-wrap" class="sticky-wrapper">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="brand">
+            <div class="brand-badge">🎯</div>
+            <div>
+              <div class="brand-title">
+                <span>Slingshot Arcade 2027</span>
+                <span class="status-pill mono"
+                  ><span class="pulse-dot"></span>localhost:3030</span
+                >
+              </div>
+              <div style="font-size: 0.72rem; color: var(--text-muted)">
+                Playable Slingshot Physics &amp; Plain-English CSS Breakdown
+              </div>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <a href="#article-start" class="btn">📖 Read Article</a>
+            <button
+              onclick="toggleTheme()"
+              class="btn"
+              aria-label="Toggle Light/Dark Theme"
+            >
+              🌓 Theme
+            </button>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <!-- ========================================================================
+       PART 1: PLAYABLE SLINGSHOT ARCADE 2027
+       ======================================================================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-eyebrow mono">
+          <span>🎯 INTERACTIVE PROOF OF WORK</span>
+          <span>•</span>
+          <span>DRAG, AIM &amp; KNOCK DOWN TOWERS</span>
+        </div>
+        <h1 class="hero-title">
+          Play <span class="gradient-text">Slingshot Arcade 2027</span>: Then
+          See How Modern CSS Powers the UI
+        </h1>
+        <p class="hero-subtitle">
+          Pull back the red bird on the slingshot (or click directly on a
+          target) to topple crates and pop all target critters in 3 shots.
+          Toggle <strong>Show CSS Behind the Scenes</strong> to inspect the 14
+          modern CSS features driving meters, badges, foundation rules,
+          tooltips, and cards.
+        </p>
+
+        <!-- UNIFIED SLINGSHOT CONSOLE -->
+        <div
+          id="arcade-shell"
+          class="arcade-shell"
+          data-state="ready"
+          style="--stage-state: ready"
+        >
+          <!-- Top Scoreboard & Stage Controls -->
+          <div class="arcade-hud">
+            <div class="hud-group">
+              <div class="hud-stat">
+                <span class="hud-label">Score</span>
+                <span
+                  id="hud-score"
+                  class="hud-val mono"
+                  style="--pill-accent: #f59e0b"
+                  >0</span
+                >
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">Targets Left</span>
+                <span
+                  id="hud-targets"
+                  class="hud-val mono"
+                  style="--pill-accent: #10b981"
+                  >3 / 3</span
+                >
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">Shots Queue</span>
+                <div
+                  id="ammo-queue"
+                  class="ammo-queue"
+                  title="Styled with sibling-index() and sibling-count()"
+                >
+                  <span class="ammo-orb">🐦</span>
+                  <span class="ammo-orb">🐦</span>
+                  <span class="ammo-orb">🐦</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-group" style="justify-content: center">
+              <select
+                id="stage-select"
+                class="stage-select"
+                onchange="loadStage(Number(this.value))"
+                aria-label="Choose Stage Layout"
+              >
+                <option value="0">Stage 1: Classic Timber Stack</option>
+                <option value="1">Stage 2: Twin Bridge Towers</option>
+                <option value="2">Stage 3: Fortress Bunker</option>
+              </select>
+              <button
+                onclick="loadRandomStage()"
+                class="btn"
+                title="Generate a fresh random tower"
+              >
+                🎲 Random Tower
+              </button>
+            </div>
+
+            <div class="hud-group" style="justify-content: flex-end">
+              <button
+                id="xray-btn"
+                onclick="toggleXRay()"
+                class="xray-toggle-btn"
+              >
+                <span>🔍</span>
+                <span id="xray-btn-label">Show CSS Behind the Scenes: OFF</span>
+              </button>
+              <button onclick="resetCurrentStage()" class="btn">↻ Reset</button>
+            </div>
+          </div>
+
+          <!-- Slingshot Physics Stage -->
+          <div id="stage-viewport" class="stage-viewport">
+            <!-- Ambient Sky Clouds styled with CSS random() -->
+            <div class="sky-clouds" aria-hidden="true">
+              <div class="sky-cloud"></div>
+              <div class="sky-cloud"></div>
+              <div class="sky-cloud"></div>
+            </div>
+
+            <!-- Responsive Horizon Wave styled with CSS shape() -->
+            <div class="horizon-shape-ribbon" aria-hidden="true"></div>
+
+            <!-- Tower Foundation Grid styled with CSS Gap Decorations (rule / rule-break) -->
+            <div
+              class="tower-foundation-deck"
+              aria-label="Tower Foundation Grid"
+            >
+              <div class="foundation-cell">F-1</div>
+              <div class="foundation-cell">F-2</div>
+              <div class="foundation-cell">F-3</div>
+              <div class="foundation-cell">B-1</div>
+              <div class="foundation-cell">B-2</div>
+              <div class="foundation-cell">B-3</div>
+            </div>
+
+            <canvas id="slingshot-canvas" width="960" height="440"></canvas>
+
+            <!-- Reserve Birds sitting beside the slingshot on the ground -->
+            <div
+              id="reserve-birds-dock"
+              class="reserve-birds-dock"
+              aria-label="Reserve Birds"
+            >
+              <div class="reserve-bird" title="Reserve Bird #1">👀</div>
+              <div class="reserve-bird" title="Reserve Bird #2">👀</div>
+            </div>
+
+            <!-- Pulsing prompt anchored above the active bird on the slingshot -->
+            <div
+              id="bird-prompt-badge"
+              class="bird-prompt-badge"
+              style="left: 165px; top: 198px"
+            >
+              🎯 Drag me back &amp; release!
+            </div>
+
+            <!-- Floating Edge-Aware Anchor Callout -->
+            <div id="anchor-callout" class="anchor-callout">
+              <div
+                id="callout-title"
+                style="font-weight: 800; color: #38bdf8; margin-bottom: 0.15rem"
+              >
+                Aim Tip
+              </div>
+              <div id="callout-body" style="color: #e2e8f0; font-size: 0.72rem">
+                Drag backward from the slingshot fork and release!
+              </div>
+            </div>
+
+            <!-- Plain-English X-Ray Callout Pins (Visible when X-Ray mode is toggled ON) -->
+            <button
+              class="xray-pin"
+              style="top: 14px; left: 16px"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'if(style(--stage-state))',
+                  'The outer frame changes border and glow color automatically based on --stage-state (aiming, flight, cleared) without toggling JS classes.',
+                )
+              "
+            >
+              ✨ if(style(--stage-state))
+            </button>
+            <button
+              class="xray-pin"
+              style="top: 14px; left: 225px"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'sibling-index() & sibling-count()',
+                  'The 3 red shot orbs in the top bar and hopping reserve birds scale and stagger automatically using sibling-index() and sibling-count().',
+                )
+              "
+            >
+              🔢 sibling-index()
+            </button>
+            <button
+              class="xray-pin"
+              style="top: 14px; left: 420px"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'Native CSS random()',
+                  'The drifting sky clouds use random() for organic vertical placement and drift speeds without any JavaScript animation loops.',
+                )
+              "
+            >
+              ☁️ CSS random()
+            </button>
+            <button
+              class="xray-pin"
+              style="top: 56px; right: 18px"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'Anchor Positioning',
+                  'This popup uses anchor-name and position-try-fallbacks (flip-inline / flip-block) so hit callouts never clip off-screen.',
+                )
+              "
+            >
+              ⚓ Anchor Positioning
+            </button>
+            <button
+              class="xray-pin"
+              style="bottom: 102px; left: 18%"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'alpha() & contrast-color()',
+                  'Translucent aim rings use alpha() from a base token, while score badges pick black or white text via contrast-color().',
+                )
+              "
+            >
+              🎨 alpha() + contrast-color()
+            </button>
+            <button
+              class="xray-pin"
+              style="bottom: 108px; left: 43%"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'CSS shape() Ribbon',
+                  'The curved horizon ribbon uses native CSS shape() curves that scale responsively across any viewport width.',
+                )
+              "
+            >
+              🌊 CSS shape()
+            </button>
+            <button
+              class="xray-pin"
+              style="bottom: 86px; right: 14%"
+              onclick="
+                inspectXRayPin(
+                  this,
+                  'Gap Decorations (rule-break)',
+                  'The tower foundation deck, HUD bar, code panels, and checklist draw gutter lines with rule, rule-break: intersection, and rule-visibility.',
+                )
+              "
+            >
+              🧱 Tower Gap Rules
+            </button>
+          </div>
+
+          <!-- Stage Cleared / Out of Shots Banner -->
+          <div id="stage-banner" class="stage-banner">
+            <div>
+              <div
+                id="banner-heading"
+                style="font-weight: 800; font-size: 0.95rem; color: #10b981"
+              >
+                ⭐⭐⭐ Stage Cleared! Great Shot!
+              </div>
+              <div
+                id="banner-sub"
+                style="font-size: 0.82rem; color: var(--text-muted)"
+              >
+                Ready for the next tower layout or want to inspect how the CSS
+                works below?
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+              <button onclick="resetCurrentStage()" class="btn">
+                ↻ Replay Stage
+              </button>
+              <button onclick="nextStage()" class="btn btn-primary">
+                Next Stage →
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Pull-Power Meter & Accessible Keyboard Launch Controls -->
+          <div class="arcade-footer-bar">
+            <div
+              class="power-meter-wrap"
+              title="Normalized with CSS progress() and round()"
+            >
+              <span
+                class="mono"
+                style="
+                  font-size: 0.74rem;
+                  font-weight: 700;
+                  color: var(--text-muted);
+                "
+                >POWER</span
+              >
+              <div class="power-track">
+                <div id="power-fill" class="power-fill"></div>
+              </div>
+              <span
+                id="aim-readout"
+                class="mono"
+                style="
+                  font-size: 0.76rem;
+                  font-weight: 700;
+                  min-width: 112px;
+                  text-align: right;
+                "
+              >
+                0% • 0°</span
+              >
+            </div>
+
+            <div
+              class="assist-controls"
+              aria-label="Keyboard and Touch Launch Controls"
+            >
+              <span style="font-size: 0.74rem; color: var(--text-muted)"
+                >Presets:</span
+              >
+              <button
+                type="button"
+                onclick="setPresetAim(78, 22)"
+                class="btn mono"
+                title="Low Direct Shot"
+              >
+                Low
+              </button>
+              <button
+                type="button"
+                onclick="setPresetAim(84, 36)"
+                class="btn mono"
+                title="Mid Arc Shot"
+              >
+                Mid
+              </button>
+              <button
+                type="button"
+                onclick="setPresetAim(100, 45)"
+                class="btn mono"
+                title="High Lob Shot"
+              >
+                High
+              </button>
+              <button
+                type="button"
+                onclick="quickLaunch()"
+                class="btn btn-primary mono"
+                style="
+                  background: linear-gradient(135deg, #f43f5e, #ea580c);
+                  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.38);
+                "
+                title="Launch Shot (Spacebar)"
+              >
+                🔥 FIRE SHOT!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+       PART 2: PLAIN-ENGLISH WALKTHROUGH
+       ======================================================================== -->
+    <main id="article-start" class="container">
+      <div class="article-layout">
+        <!-- Sticky Chapter Navigation -->
+        <aside class="article-toc">
+          <div class="toc-heading mono">Article Guide</div>
+          <ul class="toc-list">
+            <li>
+              <a href="#ch-1" data-toc="ch-1" class="toc-link active"
+                >1. Why Build a Slingshot Game?</a
+              >
+            </li>
+            <li>
+              <a href="#ch-2" data-toc="ch-2" class="toc-link"
+                >2. Power Bars, Contrast &amp; Gap Rules</a
+              >
+            </li>
+            <li>
+              <a href="#ch-3" data-toc="ch-3" class="toc-link"
+                >3. Queues, Curves, Shapes &amp; Random</a
+              >
+            </li>
+            <li>
+              <a href="#ch-4" data-toc="ch-4" class="toc-link"
+                >4. Smart Callouts &amp; Clean Type</a
+              >
+            </li>
+            <li>
+              <a
+                href="#learning-tracker"
+                data-toc="learning-tracker"
+                class="toc-link"
+                style="color: #10b981; font-weight: 600"
+                >✓ Learning Checklist</a
+              >
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Chapters Stream -->
+        <div class="chapters-stream">
+          <!-- CHAPTER 1 -->
+          <article id="ch-1" class="chapter-card">
+            <div class="chapter-meta">
+              <span class="chapter-num mono"
+                >Part 01 // Learning by Building</span
+              >
+              <div class="spec-badges mono">
+                <span class="spec-badge">Canvas Physics</span>
+                <span class="spec-badge">CSS UI Layer</span>
+                <span class="spec-badge">Zero Build Tools</span>
+              </div>
+            </div>
+            <h2 class="chapter-title">
+              Why Build an Angry Birds-Style Game to Learn 2027 CSS?
+            </h2>
+            <div class="chapter-body">
+              <p>
+                Reading CSS release notes in isolation makes it hard to remember
+                when you would actually reach for new properties. A slingshot
+                knock-down game solves that right away because every shot
+                triggers real interface changes: a power meter stretches as you
+                pull back, score badges update contrast automatically, a gridded
+                tower foundation sits beneath your targets, and hit callouts pop
+                up without clipping off-screen.
+              </p>
+              <p>
+                Instead of writing extra JavaScript helpers for every badge,
+                divider line, and tooltip position,
+                <strong>Slingshot Arcade 2027</strong> keeps JavaScript focused
+                on the 2D physics loop while modern CSS handles state borders,
+                gap rules, contrast, curves, and responsive positioning.
+              </p>
+            </div>
+          </article>
+
+          <!-- CHAPTER 2 -->
+          <article id="ch-2" class="chapter-card">
+            <div class="chapter-meta">
+              <span class="chapter-num mono"
+                >Part 02 // Meters, State, Contrast &amp; Gap Rules</span
+              >
+              <div class="spec-badges mono">
+                <span class="spec-badge">progress()</span>
+                <span class="spec-badge">if()</span>
+                <span class="spec-badge">contrast-color()</span>
+                <span class="spec-badge">rule-break</span>
+              </div>
+            </div>
+            <h2 class="chapter-title">
+              Power Meters, Reactive Borders &amp; Tower Gap Rules:
+              <code>progress()</code>, <code>if()</code> &amp;
+              <code>rule-break</code>
+            </h2>
+            <div class="chapter-body">
+              <p>
+                When you pull back the slingshot, the arena border turns amber
+                (<code>aiming</code>), switches to sky blue while the bird is
+                airborne (<code>flight</code>), and glows emerald green when all
+                targets fall (<code>cleared</code>). With CSS inline
+                <strong><code>if()</code></strong
+                >, the container reads a single
+                <code>--stage-state</code> variable directly instead of toggling
+                three separate CSS classes.
+              </p>
+              <p>
+                Meanwhile, <strong><code>progress()</code></strong> turns raw
+                pull distance into a clean <code>0</code> to
+                <code>1</code> ratio,
+                <strong><code>contrast-color()</code></strong> keeps score and
+                target pills readable across light and dark themes, and
+                <strong>CSS Gap Decorations</strong> (<code>rule</code>,
+                <code>rule-break: intersection</code>, <code>rule-inset</code>,
+                <code>rule-visibility</code>) draw structural grid lines inside
+                the tower foundation deck, HUD bar, and comparison panels
+                without adding extra DOM elements.
+              </p>
+
+              <div class="code-compare">
+                <div class="code-panel">
+                  <div class="code-panel-head mono">
+                    <span class="tag-old"
+                      >✕ Old JS Class &amp; Border Hacks</span
+                    >
+                  </div>
+                  <pre><code><span class="c">// Toggling multiple modifier classes in JS</span>
+shell.classList.<span class="f">remove</span>(<span class="s">'aiming'</span>, <span class="s">'flight'</span>, <span class="s">'cleared'</span>);
+shell.classList.<span class="f">add</span>(currentState);
+<span class="k">const</span> ratio = Math.<span class="f">min</span>(<span class="n">1</span>, pullPx / maxPull);
+bar.style.width = <span class="s">`</span>${ratio * <span class="n">100</span>}<span class="s">%`</span>;</code></pre>
+                </div>
+
+                <div class="code-panel">
+                  <div class="code-panel-head mono">
+                    <span class="tag-new">✓ 2027 CSS if() &amp; Gap Rules</span>
+                    <button
+                      class="copy-mini"
+                      onclick="
+                        copyText(
+                          this.parentElement.nextElementSibling.innerText,
+                        )
+                      "
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code><span class="s">.arcade-shell</span> {
+  <span class="k">border-color</span>: <span class="f">if</span>(
+    <span class="f">style</span>(<span class="v">--stage-state</span>: aiming): <span class="n">#f59e0b</span>;
+    <span class="f">style</span>(<span class="v">--stage-state</span>: flight): <span class="n">#0ea5e9</span>;
+    <span class="f">style</span>(<span class="v">--stage-state</span>: cleared): <span class="n">#10b981</span>;
+    else: <span class="f">var</span>(<span class="v">--border-line</span>)
+  );
+}
+<span class="s">.tower-foundation-deck</span> {
+  <span class="k">rule</span>: <span class="n">2px solid #38bdf8</span>;
+  <span class="k">rule-break</span>: <span class="v">intersection</span>;
+  <span class="k">rule-visibility</span>: <span class="v">around</span>;
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 3 -->
+          <article id="ch-3" class="chapter-card">
+            <div class="chapter-meta">
+              <span class="chapter-num mono"
+                >Part 03 // Automatic Queues, Shapes &amp; Randomness</span
+              >
+              <div class="spec-badges mono">
+                <span class="spec-badge">sibling-index()</span>
+                <span class="spec-badge">corner-shape</span>
+                <span class="spec-badge">shape()</span>
+                <span class="spec-badge">random()</span>
+              </div>
+            </div>
+            <h2 class="chapter-title">
+              Shot Queues, Curves &amp; Sky Motion:
+              <code>sibling-index()</code>, <code>corner-shape</code>,
+              <code>shape()</code> &amp; <code>random()</code>
+            </h2>
+            <div class="chapter-body">
+              <p>
+                Look at the three red shot orbs in the top HUD bar and the
+                reserve birds hopping beside the slingshot. Each item scales or
+                delays its animation automatically based on its position in line
+                using <strong><code>sibling-index()</code></strong> and
+                <strong><code>sibling-count()</code></strong
+                >, with zero inline index attributes.
+              </p>
+              <p>
+                Around the buttons and cards,
+                <strong><code>corner-shape: squircle</code></strong> creates
+                smooth continuous curves without clipping shadows,
+                <strong><code>shape()</code></strong> draws the curved horizon
+                wave ribbon responsively, and native CSS
+                <strong><code>random()</code></strong> scatters the drifting sky
+                clouds without JavaScript loops.
+              </p>
+
+              <div class="code-compare">
+                <div class="code-panel">
+                  <div class="code-panel-head mono">
+                    <span class="tag-old"
+                      >✕ Manual Index Loops &amp; Fixed Paths</span
+                    >
+                  </div>
+                  <pre><code><span class="c">// Passing index props to every orb in JS</span>
+orbs.<span class="f">map</span>((o, i) =&gt; &lt;Orb style={{ <span class="s">'--i'</span>: i }} /&gt;);</code></pre>
+                </div>
+
+                <div class="code-panel">
+                  <div class="code-panel-head mono">
+                    <span class="tag-new"
+                      >✓ Pure CSS Indexing, shape() &amp; random()</span
+                    >
+                    <button
+                      class="copy-mini"
+                      onclick="
+                        copyText(
+                          this.parentElement.nextElementSibling.innerText,
+                        )
+                      "
+                    >
+                      Copy
+                    </button>
+                  </div>
+                  <pre><code><span class="s">.ammo-orb</span> {
+  <span class="k">transform</span>: <span class="f">scale</span>(<span class="f">calc</span>(<span class="n">1</span> - (<span class="f">sibling-index</span>() - <span class="n">1</span>) * <span class="n">0.06</span>));
+}
+<span class="s">.sky-cloud</span> {
+  <span class="k">top</span>: <span class="f">random</span>(<span class="n">8%</span>, <span class="n">42%</span>);
+  <span class="k">animation-duration</span>: <span class="f">random</span>(<span class="n">18s</span>, <span class="n">36s</span>);
+}</code></pre>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- CHAPTER 4 -->
+          <article id="ch-4" class="chapter-card">
+            <div class="chapter-meta">
+              <span class="chapter-num mono"
+                >Part 04 // Edge-Safe Popups, Typography &amp; Flow</span
+              >
+              <div class="spec-badges mono">
+                <span class="spec-badge">Anchor Positioning</span>
+                <span class="spec-badge">reading-flow</span>
+                <span class="spec-badge">text-decoration-inset</span>
+                <span class="spec-badge">margin-trim</span>
+              </div>
+            </div>
+            <h2 class="chapter-title">
+              Smart Callouts, Clean Type &amp; Keyboard Flow: Anchor
+              Positioning, <code>text-decoration-inset</code> &amp;
+              <code>margin-trim</code>
+            </h2>
+            <div class="chapter-body">
+              <p>
+                When a crate breaks near the right edge of the arena or you
+                click an X-Ray pin near the top, the floating callout flips
+                inward automatically so it stays inside the viewport.
+                <strong>CSS Anchor Positioning</strong> (<code
+                  >position-anchor</code
+                >
+                plus
+                <code>position-try-fallbacks: flip-block, flip-inline</code>)
+                replaces external tooltip positioning libraries.
+              </p>
+              <p>
+                For everyday polish,
+                <strong><code>text-decoration-inset</code></strong> animates the
+                sidebar link underlines smoothly from center outward,
+                <strong><code>margin-trim: block</code></strong> strips extra
+                top and bottom paragraph margins inside cards,
+                <strong><code>reading-flow: flex-visual</code></strong> keeps
+                <kbd>Tab</kbd> focus aligned with the visual order of the
+                quick-aim buttons, and
+                <strong><code>interpolate-size: allow-keywords</code></strong>
+                animates the expandable setup note smoothly to
+                <code>height: auto</code>.
+              </p>
+            </div>
+          </article>
+
+          <!-- ==================================================================
+              LEARNING TRACKER
+             ================================================================== -->
+          <section id="learning-tracker" class="pow-section">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 1rem;
+              "
+            >
+              <div>
+                <div
+                  class="mono"
+                  style="font-size: 0.74rem; color: #a5b4fc; font-weight: 700"
+                >
+                  LEARNING TRACKER
+                </div>
+                <h2
+                  style="
+                    font-size: 1.6rem;
+                    font-weight: 900;
+                    margin-top: 0.2rem;
+                  "
+                >
+                  2027 CSS Mastery Checklist
+                </h2>
+                <p
+                  style="
+                    font-size: 0.88rem;
+                    color: #c7d2fe;
+                    margin-top: 0.25rem;
+                  "
+                >
+                  Check off each CSS feature as you test it in Slingshot Arcade
+                  2027. Progress saves automatically in
+                  <code
+                    style="
+                      background: rgba(255, 255, 255, 0.12);
+                      padding: 0.1rem 0.4rem;
+                      border-radius: 6px;
+                    "
+                    >localStorage</code
+                  >.
+                </p>
+              </div>
+              <div
+                style="
+                  background: rgba(255, 255, 255, 0.1);
+                  padding: 0.7rem 1.1rem;
+                  border-radius: 16px;
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+                  text-align: right;
+                "
+              >
+                <div
+                  id="pow-counter"
+                  class="mono"
+                  style="font-size: 1.5rem; font-weight: 900"
+                >
+                  0 / 14
+                </div>
+                <div style="font-size: 0.7rem; color: #c7d2fe">
+                  Features Checked
+                </div>
+              </div>
+            </div>
+
+            <div id="pow-grid" class="pow-grid"></div>
+
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.16);
+                font-size: 0.8rem;
+                color: #c7d2fe;
+              "
+            >
+              <div style="display: flex; gap: 0.5rem">
+                <button
+                  onclick="resetChecklist()"
+                  class="btn mono"
+                  style="
+                    background: rgba(255, 255, 255, 0.1);
+                    color: #fff;
+                    border-color: rgba(255, 255, 255, 0.2);
+                  "
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      style="
+        border-top: 1px solid var(--border-line);
+        padding: 2rem 0;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      "
+    >
+      <div class="container">
+        Slingshot Arcade 2027 • Built for learning modern CSS.
+      </div>
+    </footer>
+
+    <script src="index.js" defer></script>
+  </body>
+</html>
